@@ -1,0 +1,71 @@
+digraph snakemake_dag {
+    graph[bgcolor=white, margin=0];
+    node[shape=box, style=rounded, fontname=sans,                 fontsize=10, penwidth=2];
+    edge[penwidth=2, color=grey];
+	0[label = "all", color = "0.00 0.6 0.85", style="rounded"];
+	1[label = "fastqc", color = "0.13 0.6 0.85", style="rounded"];
+	2[label = "samtools_index", color = "0.57 0.6 0.85", style="rounded"];
+	3[label = "samtools_sort", color = "0.60 0.6 0.85", style="rounded"];
+	4[label = "hisat2_align", color = "0.22 0.6 0.85", style="rounded"];
+	5[label = "hisat2_build", color = "0.25 0.6 0.85", style="rounded"];
+	6[label = "count_matrix", color = "0.10 0.6 0.85", style="rounded"];
+	7[label = "featurecounts", color = "0.16 0.6 0.85", style="rounded"];
+	8[label = "validate_gtf", color = "0.63 0.6 0.85", style="rounded"];
+	9[label = "gtf_to_bed12", color = "0.19 0.6 0.85", style="rounded"];
+	10[label = "rseqc_infer_experiment_summary", color = "0.54 0.6 0.85", style="rounded"];
+	11[label = "rseqc_infer_experiment", color = "0.51 0.6 0.85", style="rounded"];
+	12[label = "rseqc_genebody_coverage", color = "0.48 0.6 0.85", style="rounded"];
+	13[label = "rnaseqc", color = "0.41 0.6 0.85", style="rounded"];
+	14[label = "collapse_gtf", color = "0.03 0.6 0.85", style="rounded"];
+	15[label = "prepare_collapse_gtf", color = "0.38 0.6 0.85", style="rounded"];
+	16[label = "collapse_gtf_report", color = "0.06 0.6 0.85", style="rounded"];
+	17[label = "rnaseqc_notes", color = "0.44 0.6 0.85", style="rounded"];
+	18[label = "multiqc", color = "0.29 0.6 0.85", style="rounded"];
+	19[label = "multiqc_custom_content", color = "0.35 0.6 0.85", style="rounded"];
+	20[label = "multiqc_check", color = "0.32 0.6 0.85", style="rounded"];
+	2 -> 0
+	9 -> 0
+	7 -> 0
+	1 -> 0
+	18 -> 0
+	20 -> 0
+	6 -> 0
+	16 -> 0
+	12 -> 0
+	10 -> 0
+	4 -> 0
+	13 -> 0
+	17 -> 0
+	3 -> 2
+	4 -> 3
+	5 -> 4
+	7 -> 6
+	3 -> 7
+	8 -> 7
+	8 -> 9
+	11 -> 10
+	3 -> 11
+	9 -> 11
+	3 -> 12
+	2 -> 12
+	9 -> 12
+	3 -> 13
+	16 -> 13
+	14 -> 13
+	15 -> 14
+	8 -> 15
+	15 -> 16
+	14 -> 16
+	14 -> 17
+	13 -> 17
+	11 -> 18
+	7 -> 18
+	1 -> 18
+	12 -> 18
+	4 -> 18
+	13 -> 18
+	19 -> 18
+	17 -> 19
+	10 -> 19
+	18 -> 20
+}            

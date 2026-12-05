@@ -1,0 +1,9 @@
+# 全体検証用の設定。本体の設定(config/config.yaml)に重ねて使う:
+#     ./smk --configfile validation/config.validation.yaml ...
+# 差し替えるのは、サンプル表、出力先、ログ、参照ファイルの識別名だけ。
+# 参照の識別名を変えるので、HISAT2 index や検証済み GTF なども検証用に一から作られる。
+samples: validation/samples.6.tsv
+outdir: validation/work/main/results
+logdir: validation/work/main/logs
+reference:
+  name: R64-1-1_chrI_validation

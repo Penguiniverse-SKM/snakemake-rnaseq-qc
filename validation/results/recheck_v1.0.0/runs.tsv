@@ -1,0 +1,6 @@
+scenario	exit	planned_jobs	executed_jobs	elapsed_s	cores
+V1	0	67	67	17.2	4
+V2	0	0	0	0.4	4
+V3	0	16	16	5.2	4
+V4	0	16	16	5.3	4
+V5	0	11	11	3.1	4

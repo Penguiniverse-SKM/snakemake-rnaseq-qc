@@ -1,0 +1,335 @@
+---
+title: DAG
+---
+flowchart TB
+	id0[all]
+	id1[fastqc - read: R1 - sample: WT_REP1]
+	id2[fastqc - read: R2 - sample: WT_REP1]
+	id3[fastqc - read: R1 - sample: WT_REP2]
+	id4[fastqc - read: R2 - sample: WT_REP2]
+	id5[fastqc - read: R1 - sample: WT_REP3]
+	id6[fastqc - read: R2 - sample: WT_REP3]
+	id7[fastqc - read: R1 - sample: RAP1_IAA_2H_REP1]
+	id8[fastqc - read: R2 - sample: RAP1_IAA_2H_REP1]
+	id9[fastqc - read: R1 - sample: RAP1_IAA_2H_REP2]
+	id10[fastqc - read: R2 - sample: RAP1_IAA_2H_REP2]
+	id11[fastqc - read: R1 - sample: RAP1_IAA_2H_REP3]
+	id12[fastqc - read: R2 - sample: RAP1_IAA_2H_REP3]
+	id13[samtools_index]
+	id14[samtools_sort]
+	id15[hisat2_align - sample: WT_REP1]
+	id16[hisat2_build]
+	id17[samtools_index]
+	id18[samtools_sort]
+	id19[hisat2_align - sample: WT_REP2]
+	id20[samtools_index]
+	id21[samtools_sort]
+	id22[hisat2_align - sample: WT_REP3]
+	id23[samtools_index]
+	id24[samtools_sort]
+	id25[hisat2_align - sample: RAP1_IAA_2H_REP1]
+	id26[samtools_index]
+	id27[samtools_sort]
+	id28[hisat2_align - sample: RAP1_IAA_2H_REP2]
+	id29[samtools_index]
+	id30[samtools_sort]
+	id31[hisat2_align - sample: RAP1_IAA_2H_REP3]
+	id32[count_matrix]
+	id33[featurecounts]
+	id34[validate_gtf]
+	id35[featurecounts]
+	id36[featurecounts]
+	id37[featurecounts]
+	id38[featurecounts]
+	id39[featurecounts]
+	id40[gtf_to_bed12]
+	id41[rseqc_infer_experiment_summary]
+	id42[rseqc_infer_experiment]
+	id43[rseqc_infer_experiment]
+	id44[rseqc_infer_experiment]
+	id45[rseqc_infer_experiment]
+	id46[rseqc_infer_experiment]
+	id47[rseqc_infer_experiment]
+	id48[rseqc_genebody_coverage]
+	id49[rseqc_genebody_coverage]
+	id50[rseqc_genebody_coverage]
+	id51[rseqc_genebody_coverage]
+	id52[rseqc_genebody_coverage]
+	id53[rseqc_genebody_coverage]
+	id54[rnaseqc]
+	id55[collapse_gtf]
+	id56[prepare_collapse_gtf]
+	id57[collapse_gtf_report]
+	id58[rnaseqc]
+	id59[rnaseqc]
+	id60[rnaseqc]
+	id61[rnaseqc]
+	id62[rnaseqc]
+	id63[rnaseqc_notes]
+	id64[multiqc]
+	id65[multiqc_custom_content]
+	id66[multiqc_check]
+	style id0 fill:#D95757,stroke-width:2px,color:#333333
+	style id1 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id2 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id3 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id4 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id5 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id6 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id7 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id8 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id9 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id10 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id11 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id12 fill:#D9BA57,stroke-width:2px,color:#333333
+	style id13 fill:#57A1D9,stroke-width:2px,color:#333333
+	style id14 fill:#5788D9,stroke-width:2px,color:#333333
+	style id15 fill:#ADD957,stroke-width:2px,color:#333333
+	style id16 fill:#95D957,stroke-width:2px,color:#333333
+	style id17 fill:#57A1D9,stroke-width:2px,color:#333333
+	style id18 fill:#5788D9,stroke-width:2px,color:#333333
+	style id19 fill:#ADD957,stroke-width:2px,color:#333333
+	style id20 fill:#57A1D9,stroke-width:2px,color:#333333
+	style id21 fill:#5788D9,stroke-width:2px,color:#333333
+	style id22 fill:#ADD957,stroke-width:2px,color:#333333
+	style id23 fill:#57A1D9,stroke-width:2px,color:#333333
+	style id24 fill:#5788D9,stroke-width:2px,color:#333333
+	style id25 fill:#ADD957,stroke-width:2px,color:#333333
+	style id26 fill:#57A1D9,stroke-width:2px,color:#333333
+	style id27 fill:#5788D9,stroke-width:2px,color:#333333
+	style id28 fill:#ADD957,stroke-width:2px,color:#333333
+	style id29 fill:#57A1D9,stroke-width:2px,color:#333333
+	style id30 fill:#5788D9,stroke-width:2px,color:#333333
+	style id31 fill:#ADD957,stroke-width:2px,color:#333333
+	style id32 fill:#D9A157,stroke-width:2px,color:#333333
+	style id33 fill:#D9D357,stroke-width:2px,color:#333333
+	style id34 fill:#576FD9,stroke-width:2px,color:#333333
+	style id35 fill:#D9D357,stroke-width:2px,color:#333333
+	style id36 fill:#D9D357,stroke-width:2px,color:#333333
+	style id37 fill:#D9D357,stroke-width:2px,color:#333333
+	style id38 fill:#D9D357,stroke-width:2px,color:#333333
+	style id39 fill:#D9D357,stroke-width:2px,color:#333333
+	style id40 fill:#C6D957,stroke-width:2px,color:#333333
+	style id41 fill:#57BAD9,stroke-width:2px,color:#333333
+	style id42 fill:#57D3D9,stroke-width:2px,color:#333333
+	style id43 fill:#57D3D9,stroke-width:2px,color:#333333
+	style id44 fill:#57D3D9,stroke-width:2px,color:#333333
+	style id45 fill:#57D3D9,stroke-width:2px,color:#333333
+	style id46 fill:#57D3D9,stroke-width:2px,color:#333333
+	style id47 fill:#57D3D9,stroke-width:2px,color:#333333
+	style id48 fill:#57D9C6,stroke-width:2px,color:#333333
+	style id49 fill:#57D9C6,stroke-width:2px,color:#333333
+	style id50 fill:#57D9C6,stroke-width:2px,color:#333333
+	style id51 fill:#57D9C6,stroke-width:2px,color:#333333
+	style id52 fill:#57D9C6,stroke-width:2px,color:#333333
+	style id53 fill:#57D9C6,stroke-width:2px,color:#333333
+	style id54 fill:#57D995,stroke-width:2px,color:#333333
+	style id55 fill:#D96F57,stroke-width:2px,color:#333333
+	style id56 fill:#57D97C,stroke-width:2px,color:#333333
+	style id57 fill:#D98857,stroke-width:2px,color:#333333
+	style id58 fill:#57D995,stroke-width:2px,color:#333333
+	style id59 fill:#57D995,stroke-width:2px,color:#333333
+	style id60 fill:#57D995,stroke-width:2px,color:#333333
+	style id61 fill:#57D995,stroke-width:2px,color:#333333
+	style id62 fill:#57D995,stroke-width:2px,color:#333333
+	style id63 fill:#57D9AD,stroke-width:2px,color:#333333
+	style id64 fill:#7CD957,stroke-width:2px,color:#333333
+	style id65 fill:#57D963,stroke-width:2px,color:#333333
+	style id66 fill:#63D957,stroke-width:2px,color:#333333
+	id1 --> id0
+	id2 --> id0
+	id3 --> id0
+	id4 --> id0
+	id5 --> id0
+	id6 --> id0
+	id7 --> id0
+	id8 --> id0
+	id9 --> id0
+	id10 --> id0
+	id11 --> id0
+	id12 --> id0
+	id13 --> id0
+	id17 --> id0
+	id20 --> id0
+	id23 --> id0
+	id26 --> id0
+	id29 --> id0
+	id15 --> id0
+	id19 --> id0
+	id22 --> id0
+	id25 --> id0
+	id28 --> id0
+	id31 --> id0
+	id32 --> id0
+	id40 --> id0
+	id41 --> id0
+	id48 --> id0
+	id49 --> id0
+	id50 --> id0
+	id51 --> id0
+	id52 --> id0
+	id53 --> id0
+	id54 --> id0
+	id58 --> id0
+	id59 --> id0
+	id60 --> id0
+	id61 --> id0
+	id62 --> id0
+	id63 --> id0
+	id64 --> id0
+	id66 --> id0
+	id57 --> id0
+	id33 --> id0
+	id35 --> id0
+	id36 --> id0
+	id37 --> id0
+	id38 --> id0
+	id39 --> id0
+	id14 --> id13
+	id15 --> id14
+	id16 --> id15
+	id18 --> id17
+	id19 --> id18
+	id16 --> id19
+	id21 --> id20
+	id22 --> id21
+	id16 --> id22
+	id24 --> id23
+	id25 --> id24
+	id16 --> id25
+	id27 --> id26
+	id28 --> id27
+	id16 --> id28
+	id30 --> id29
+	id31 --> id30
+	id16 --> id31
+	id33 --> id32
+	id35 --> id32
+	id36 --> id32
+	id37 --> id32
+	id38 --> id32
+	id39 --> id32
+	id14 --> id33
+	id34 --> id33
+	id18 --> id35
+	id34 --> id35
+	id21 --> id36
+	id34 --> id36
+	id24 --> id37
+	id34 --> id37
+	id27 --> id38
+	id34 --> id38
+	id30 --> id39
+	id34 --> id39
+	id34 --> id40
+	id42 --> id41
+	id43 --> id41
+	id44 --> id41
+	id45 --> id41
+	id46 --> id41
+	id47 --> id41
+	id14 --> id42
+	id40 --> id42
+	id18 --> id43
+	id40 --> id43
+	id21 --> id44
+	id40 --> id44
+	id24 --> id45
+	id40 --> id45
+	id27 --> id46
+	id40 --> id46
+	id30 --> id47
+	id40 --> id47
+	id14 --> id48
+	id13 --> id48
+	id40 --> id48
+	id18 --> id49
+	id17 --> id49
+	id40 --> id49
+	id21 --> id50
+	id20 --> id50
+	id40 --> id50
+	id24 --> id51
+	id23 --> id51
+	id40 --> id51
+	id27 --> id52
+	id26 --> id52
+	id40 --> id52
+	id30 --> id53
+	id29 --> id53
+	id40 --> id53
+	id14 --> id54
+	id55 --> id54
+	id57 --> id54
+	id56 --> id55
+	id34 --> id56
+	id56 --> id57
+	id55 --> id57
+	id18 --> id58
+	id55 --> id58
+	id57 --> id58
+	id21 --> id59
+	id55 --> id59
+	id57 --> id59
+	id24 --> id60
+	id55 --> id60
+	id57 --> id60
+	id27 --> id61
+	id55 --> id61
+	id57 --> id61
+	id30 --> id62
+	id55 --> id62
+	id57 --> id62
+	id54 --> id63
+	id58 --> id63
+	id59 --> id63
+	id60 --> id63
+	id61 --> id63
+	id62 --> id63
+	id55 --> id63
+	id1 --> id64
+	id2 --> id64
+	id3 --> id64
+	id4 --> id64
+	id5 --> id64
+	id6 --> id64
+	id7 --> id64
+	id8 --> id64
+	id9 --> id64
+	id10 --> id64
+	id11 --> id64
+	id12 --> id64
+	id15 --> id64
+	id19 --> id64
+	id22 --> id64
+	id25 --> id64
+	id28 --> id64
+	id31 --> id64
+	id33 --> id64
+	id35 --> id64
+	id36 --> id64
+	id37 --> id64
+	id38 --> id64
+	id39 --> id64
+	id42 --> id64
+	id43 --> id64
+	id44 --> id64
+	id45 --> id64
+	id46 --> id64
+	id47 --> id64
+	id48 --> id64
+	id49 --> id64
+	id50 --> id64
+	id51 --> id64
+	id52 --> id64
+	id53 --> id64
+	id54 --> id64
+	id58 --> id64
+	id59 --> id64
+	id60 --> id64
+	id61 --> id64
+	id62 --> id64
+	id65 --> id64
+	id41 --> id65
+	id63 --> id65
+	id64 --> id66

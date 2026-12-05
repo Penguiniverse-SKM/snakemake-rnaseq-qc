@@ -1,0 +1,29 @@
+# Python 環境(OS ごとに再構築する。コピーも追跡もしない)
+.venv/
+.venv-qc/
+__pycache__/
+*.pyc
+
+# Snakemake の作業用メタデータ
+.snakemake/
+
+# 生成物・大きなファイル(手順とスクリプトで再生成する)
+# 先頭の「/」は「プロジェクト直下のものだけ」の意味。付けないと、validation/results/ のような
+# 同じ名前の下位フォルダまで無視されてしまう。
+/results/
+/logs/
+/data/
+/resources/
+/tools/
+
+# OS / エディタ
+.DS_Store
+
+# 全体検証
+#   追跡する:   設定、サンプル表、スクリプト、結果をまとめた表(validation/results/*.tsv)
+#   追跡しない: 検証の出力そのもの(BAM などを含む)
+validation/work/
+#   追跡しない: Snakemake の出力をそのまま保存したもの。実行した環境の絶対パスとユーザー名を含む。
+#               ジョブ数は validation/results/job_counts.tsv に、結果は runs.tsv などにまとめてある。
+validation/results/*.run.log
+validation/results/*.dryrun.txt

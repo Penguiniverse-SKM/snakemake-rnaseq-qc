@@ -1,0 +1,42 @@
+# MultiQC の設定。レポートの見た目と、サンプル名の扱いを決める。
+# このファイルは multiqc rule の input に入っているので、書き換えるとレポートが作り直される。
+
+title: "RNA-seq workflow QC report"
+
+# --- 外部への通信をしない ---------------------------------------------------
+# 既定では起動時に api.multiqc.info へバージョン確認の通信を行うので、止める。
+no_version_check: true
+# AI 要約の機能とボタンをレポートから外す。
+no_ai: true
+
+# --- レポートに実行環境のパスを載せない -------------------------------------
+# 既定では解析したフォルダの絶対パス(ホームのパスを含む)がレポートに入る。
+show_analysis_paths: false
+
+# --- サンプル名をツール間でそろえる -----------------------------------------
+# MultiQC はファイル名から決まった拡張子を取り除いてサンプル名にする。
+# RNA-SeQC の "WT_REP1.metrics.tsv" は既定だと "WT_REP1.metrics" になるので、".metrics" も取り除く。
+extra_fn_clean_exts:
+  - ".metrics"
+
+# FastQC は R1 と R2 を別々に解析しているので、名前が "WT_REP1_R1" と "WT_REP1_R2" になる。
+# General Statistics の表では、これを 1 つのサンプル "WT_REP1" の行にまとめる。
+# FastQC の節のグラフと表は、12 個のデータを個別に持ったまま。
+table_sample_merge:
+  "R1": "_R1"
+  "R2": "_R2"
+
+# --- 節の並び順(処理の流れに合わせる) --------------------------------------
+module_order:
+  - fastqc
+  - hisat2
+  - featurecounts
+  - rseqc
+  - rna_seqc
+  - custom_content
+
+custom_content:
+  order:
+    - infer_experiment_summary
+    - rnaseqc_evaluation_scope
+    - rnaseqc_notes

@@ -1,0 +1,67 @@
+# RNA-seq 解析ワークフローの入口。
+#
+# 実行はプロジェクトのルートで、ラッパー経由で行う:
+#     ./smk -n            dry-run
+#     ./smk --cores 4     実行
+#
+# このファイルの役割は 3 つだけ:
+#   1. 設定ファイルを読み込む
+#   2. rule を書いたファイルを取り込む(include)
+#   3. 最終的に欲しいファイルを rule all で宣言する
+
+import platform
+
+# --- 1. 設定の読み込み -------------------------------------------------------
+# 解析条件(Mac と Ubuntu で共通)
+configfile: "config/config.yaml"
+
+# ツールの実体パス(OS ごとに別ファイル)。実行中の OS を見て自動で選ぶ。
+# configfile を複数書くと、後から読んだ内容が config に追加される。
+OS_NAME = {"Darwin": "macos", "Linux": "linux"}[platform.system()]
+configfile: f"config/tools.{OS_NAME}.yaml"
+
+# --- 2. rule の取り込み ------------------------------------------------------
+include: "rules/common.smk"   # サンプル表の読み込み、共通の関数、起動時の検査
+include: "rules/qc.smk"       # FastQC
+include: "rules/reference.smk"  # GTF の検証
+include: "rules/align.smk"    # HISAT2 index、マッピング、ソート、index
+include: "rules/quant.smk"    # featureCounts、count matrix
+include: "rules/rseqc.smk"    # RSeQC(鎖特異性の実測、遺伝子本体のカバレッジ)
+include: "rules/rnaseqc.smk"  # RNA-SeQC 2(エクソン率、遺伝子検出数など)
+include: "rules/multiqc.smk"  # MultiQC(QC 結果を 1 つのレポートにまとめる)
+
+
+# --- 3. 最終的に欲しいファイル -----------------------------------------------
+# rule を追加するたびに、ここへ最終出力を足していく。
+rule all:
+    input:
+        expand(
+            f"{OUT}/qc/fastqc/{{sample}}_{{read}}_fastqc.zip",
+            sample=SAMPLE_NAMES,
+            read=READS,
+        ),
+        # マッピング: ソート済み BAM の index(BAM 本体は、その入力として自動的に作られる)
+        expand(f"{OUT}/align/{{sample}}.bam.bai", sample=SAMPLE_NAMES),
+        # HISAT2 のマッピングサマリー(MultiQC 用)
+        expand(f"{OUT}/qc/hisat2/{{sample}}.hisat2.summary.txt", sample=SAMPLE_NAMES),
+        # 定量: raw count matrix(サンプルごとの featureCounts は、その入力として自動的に作られる)
+        f"{OUT}/counts/count_matrix.tsv",
+        # 参照ファイルの変換: RSeQC 用の BED12(RSeQC の rule を追加したら、その入力として自動的に作られる)
+        BED12,
+        # RSeQC: 鎖特異性の実測(全サンプルのまとめ表。サンプルごとの結果はその入力として作られる)
+        f"{OUT}/qc/rseqc/infer_experiment_summary.tsv",
+        # RSeQC: 遺伝子本体のカバレッジ(MultiQC 用)
+        expand(f"{OUT}/qc/rseqc/{{sample}}.geneBodyCoverage.txt", sample=SAMPLE_NAMES),
+        # RNA-SeQC 2: サンプルごとの指標(MultiQC 用)
+        expand(f"{RNASEQC_DIR}/{{sample}}.metrics.tsv", sample=SAMPLE_NAMES),
+        # RNA-SeQC 2: 評価対象の遺伝子数と、解釈上の注意事項(metrics.tsv とは別のファイル)
+        RNASEQC_SCOPE,
+        RNASEQC_NOTES,
+        # MultiQC: 全ツールの QC をまとめたレポート
+        f"{MULTIQC_DIR}/multiqc_report.html",
+        # MultiQC: レポートの検査結果(サンプル名の一致、読み込んだファイル、各節の有無)
+        f"{MULTIQC_DIR}/multiqc_check.tsv",
+        # 参照ファイルの変換: RNA-SeQC 2 用の Collapsed GTF と、その前後比較レポート
+        COLLAPSE_REPORT,
+        # featureCounts の集計(MultiQC 用)
+        expand(f"{OUT}/counts/featurecounts/{{sample}}.featureCounts.txt.summary", sample=SAMPLE_NAMES),

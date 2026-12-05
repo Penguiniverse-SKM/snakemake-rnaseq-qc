@@ -1,0 +1,4 @@
+# V5 用: featureCounts に -B(両端ともマップされたフラグメントだけを数える)を追加する。
+# validation/config.validation.yaml のあとに重ねる。
+featurecounts:
+  extra: "-B"

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite it using the metadata below."
+type: software
+title: "snakemake-rnaseq-qc: a Conda-free RNA-seq workflow with Snakemake"
+abstract: >-
+  A small, reproducible RNA-seq workflow written in Snakemake. It takes paired-end FASTQ files
+  to a raw gene count matrix and a MultiQC report without using Conda, and records how its
+  reproducibility and partial re-execution were tested on a reduced public yeast dataset.
+authors:
+  - alias: "Penguiniverse"
+version: "1.0.0"
+date-released: "2026-12-05"
+repository-code: "https://github.com/Penguiniverse-SKM/snakemake-rnaseq-qc"
+license: BSD-3-Clause
+keywords:
+  - RNA-seq
+  - Snakemake
+  - workflow
+  - reproducibility
+references:
+  - type: article
+    title: "Repression of Divergent Noncoding Transcription by a Sequence-Specific Transcription Factor"
+    authors:
+      - family-names: Wu
+        given-names: "Andrew C.K."
+      - family-names: Patel
+        given-names: Harshil
+      - family-names: Chia
+        given-names: Minghao
+      - family-names: Moretto
+        given-names: Fabien
+      - family-names: Frith
+        given-names: David
+      - family-names: Snijders
+        given-names: "Ambrosius P."
+      - family-names: "van Werven"
+        given-names: "Folkert J."
+    journal: "Molecular Cell"
+    volume: 72
+    issue: 6
+    start: "942"
+    end: "954.e7"
+    year: 2018
+    doi: 10.1016/j.molcel.2018.10.018
+    pmcid: PMC6310685
+    notes: "Source of the test data (GEO: GSE110004). PMID 30576656."

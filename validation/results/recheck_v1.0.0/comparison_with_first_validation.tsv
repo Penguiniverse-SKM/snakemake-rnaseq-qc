@@ -1,0 +1,32 @@
+check	first_validation	recheck	result
+V1: jobs planned / completed	67 / 67	67 / 67	same
+V2: jobs planned / completed	0 / 0	0 / 0	same
+V3: jobs planned / completed	16 / 16	16 / 16	same
+V4: jobs planned / completed	16 / 16	16 / 16	same
+V5: jobs planned / completed	11 / 11	11 / 11	same
+V1 to V5: planned jobs per rule	56 rows	56 rows	same
+V2: status of every file before and after	240 files: unchanged 240	240 files: unchanged 240	same
+V3: status of every file before and after	269 files: unchanged 192, rewritten 5, changed 43, added 29	269 files: unchanged 192, rewritten 5, changed 43, added 29	same
+V4: status of every file before and after	269 files: unchanged 192, rewritten 15, changed 62	269 files: unchanged 192, rewritten 15, changed 62	same
+V5: status of every file before and after	269 files: unchanged 206, rewritten 32, changed 31	269 files: unchanged 206, rewritten 32, changed 31	same
+V1: count matrix SHA-256 (first validation kept one copy for V1 and V2)	e7c6dab45b2b490f	e7c6dab45b2b490f	same
+V2: count matrix SHA-256	e7c6dab45b2b490f	e7c6dab45b2b490f	same
+V3: count matrix SHA-256	63735216c8eff5e8	63735216c8eff5e8	same
+V4: count matrix SHA-256	a0cc0c014e7dbc67	a0cc0c014e7dbc67	same
+V5: count matrix SHA-256	0f2be7d689a66b8b	0f2be7d689a66b8b	same
+after V5: multiqc/multiqc_report_data/multiqc_general_stats.txt	present	identical	same
+after V5: multiqc/multiqc_report_data/multiqc_fastqc.txt	present	identical	same
+after V5: multiqc/multiqc_report_data/multiqc_hisat2.txt	present	identical	same
+after V5: multiqc/multiqc_report_data/multiqc_featurecounts.txt	present	identical	same
+after V5: multiqc/multiqc_report_data/multiqc_rna_seqc.txt	present	identical	same
+after V5: multiqc/multiqc_report_data/multiqc_rseqc_infer_experiment.txt	present	identical	same
+after V5: qc/rseqc/infer_experiment_summary.tsv	present	identical	same
+after V5: qc/rnaseqc/rnaseqc_evaluation_scope.tsv	present	identical	same
+after V5: multiqc/multiqc_check.tsv	present	identical	same
+after V5: RNA-SeQC metrics, per sample	7 files	7 identical	same
+after V5: RSeQC infer_experiment, per sample	7 files	7 identical	same
+after V5: RSeQC gene body coverage, per sample	7 files	7 identical	same
+after V5: HISAT2 summaries, per sample	7 files	7 identical	same
+after V5: featureCounts summaries, per sample	7 files	7 identical	same
+V6: runs with 67 jobs completed and the expected count matrix	8 of 8	8 of 8	same
+joint counting: cells identical to the count matrix	744 of 744 (recorded as a statement)	744 of 744	same

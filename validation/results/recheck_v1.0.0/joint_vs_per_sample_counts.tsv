@@ -1,0 +1,8 @@
+sample	genes	cells_identical	cells_different	total_joint_run	total_count_matrix	summary_categories_identical
+WT_REP1	124	124	0	40071	40071	14 of 14
+WT_REP2	124	124	0	40549	40549	14 of 14
+WT_REP3	124	124	0	40265	40265	14 of 14
+RAP1_IAA_2H_REP1	124	124	0	40315	40315	14 of 14
+RAP1_IAA_2H_REP2	124	124	0	40492	40492	14 of 14
+RAP1_IAA_2H_REP3	124	124	0	40070	40070	14 of 14
+all samples	744 cells	744	0	241762	241762	gene order identical

@@ -1,0 +1,9 @@
+round	cores	exit	planned_jobs	executed_jobs	elapsed_s	count_matrix_identical_to_main
+1	1	0	67	67	47.8	yes
+1	2	0	67	67	29.9	yes
+1	4	0	67	67	17.0	yes
+1	8	0	67	67	10.0	yes
+2	1	0	67	67	48.2	yes
+2	2	0	67	67	29.4	yes
+2	4	0	67	67	16.7	yes
+2	8	0	67	67	10.0	yes

@@ -1,0 +1,74 @@
+# 解析条件の設定ファイル。
+# Mac と Ubuntu で共通に使う。パスはすべてプロジェクトのルートからの相対パスで書く。
+# ツールごとのパラメータは、その rule を実装する段階でここに追加していく。
+
+# サンプル表(1 行 = 1 サンプル)。サンプルの追加・削除はこの表だけで行う。
+samples: config/samples.tsv
+
+# 参照ゲノムとアノテーション。別の生物種に替えるときはここを書き換える。
+reference:
+  name: R64-1-1_chrI_test        # 出力フォルダ名などに使う識別名
+  fasta: resources/test/genome.fa
+  gtf: resources/test/genes.gtf
+
+# ライブラリの鎖特異性: none / forward / reverse
+#   この 1 つの値から、HISAT2・featureCounts・RNA-SeQC の設定を導出する。
+#   TruSeq Stranded などの dUTP 法は reverse。
+#   infer_experiment.py の結果は QC として記録するだけで、この値は自動では変わらない。
+strandedness: reverse
+
+# 出力先
+outdir: results
+logdir: logs
+
+# 1 ジョブあたりの CPU スレッド数の既定値。
+# 同時に動かすジョブ数の上限は、実行時の --cores で決まる。
+threads: 2
+
+# HISAT2 に追加で渡すオプション(例: "--no-mixed --no-discordant")。通常は空でよい。
+# スレッド数、鎖特異性、サマリー出力はワークフロー側で設定するので、ここには書かない。
+hisat2:
+  extra: ""
+
+# featureCounts の設定。
+#   paired-end のフラグメント単位の計数(-p --countReadPairs)と鎖特異性(-s)は
+#   ワークフロー側で設定するので、ここには書かない。
+featurecounts:
+  feature_type: exon     # -t: GTF のどの種類の行を数える対象にするか
+  attribute: gene_id     # -g: どの属性でまとめて 1 つの遺伝子とみなすか
+  extra: ""              # 追加オプション(例: "-B -C" で両端マップのみ・キメラ除外)
+
+# RSeQC の設定。
+rseqc:
+  infer_experiment:
+    sample_size: 200000    # -s: 判定に使うリード数の上限(先頭から数える)
+    mapq: 30               # -q: これ以上の MAPQ を持つリードだけを使う
+  genebody_coverage:
+    min_length: 100        # -l: これより短い転写産物は対象外(100 未満は指定できない)
+
+# RNA-SeQC 2 の設定。鎖の指定(--stranded)は strandedness から決めるので、ここには書かない。
+rnaseqc:
+  # 高品質とみなす MAPQ の下限。アライナーごとに「一意にマップされた」ことを表す値が違う。
+  #   HISAT2 は 60。RNA-SeQC の既定値 255 は STAR 用で、HISAT2 の BAM では該当リードが 0 になる。
+  mapping_quality: 60
+  base_mismatch: 6           # これより多いミスマッチを持つリードは高品質としない(ツールの既定値)
+  # 以下はカバレッジと 3' bias の計算条件。RNA-SeQC のヘルプと公式の指標定義に書かれた既定値。
+  # ヒトなど遺伝子の長い生物向けの値で、酵母のように短い遺伝子が多いと対象が限られる。
+  # 注意: RNA-SeQC 2.4.2 は、gene_length と offset について、オプションを省略したときの
+  #       実際の動作(ソースでは gene_length 200、offset 0)が、ヘルプの記載(600、150)と違う。
+  #       このワークフローは値を必ず明示して渡すので、ここに書いた値で計算される。
+  coverage_mask: 500         # 各遺伝子の両端から、カバレッジ計算で除く塩基数
+  gene_length: 600           # 3' bias の計算に使う遺伝子の最小の長さ
+  offset: 150                # 3' bias の窓を、遺伝子の端からどれだけ内側に置くか
+  window_size: 100           # 3' bias の窓の大きさ
+  detection_threshold: 5     # 遺伝子を「検出」とみなすリード数
+  extra: ""                  # 追加オプション
+
+# MultiQC の設定。見た目やサンプル名の扱いは config/multiqc_config.yaml に書く。
+multiqc:
+  # レポートの冒頭に表示する注記。データセットごとに書き換える。
+  comment: "Test run on a reduced dataset (yeast chromosome I, 50,000 read pairs per sample). The QC values check that the workflow runs; they are not a judgement of data quality. Some values in the tables (duplicate rate, rRNA rate, sense rate, chimeric reads) are not measured in this run: see the Workflow notes section."
+
+# トリミング(fastp)。今回は使わない。将来 true にすると有効になる設計にする(未実装)。
+fastp:
+  enabled: false

@@ -1,0 +1,24 @@
+# このマシン(macOS)での外部ツールの実体パス。
+# 解析条件(config.yaml)とは別のファイルにして、OS ごとの違いをここに閉じ込める。
+# Ubuntu 用は config/tools.linux.yaml を同じ形式で用意する(未作成)。
+#
+# ワークフローは起動時に、ここに書かれたパスが「存在して実行できること」と
+# 「Conda 由来でないこと」を検査する(workflow/rules/common.smk の check_tool)。
+tools:
+  fastqc: /opt/homebrew/bin/fastqc     # FastQC 0.12.1(Homebrew)。Java は Homebrew の OpenJDK を使う
+  hisat2: /opt/homebrew/bin/hisat2     # HISAT2 2.2.1(Homebrew、brewsci/bio)。Perl のラッパー
+  # hisat2-build は Python スクリプト。Homebrew 版は先頭行が存在しない Python を指しているので、
+  # ワークフロー側でプロジェクトの Python を明示して起動する(Homebrew のファイルは変更しない)。
+  hisat2_build: /opt/homebrew/bin/hisat2-build
+  samtools: /opt/homebrew/bin/samtools # SAMtools 1.24(Homebrew)
+  # Subread 2.1.1 の公式バイナリ(SourceForge、macOS arm64 版)。プロジェクト内に展開したもの。
+  # プロジェクトのルートからの相対パスで書ける。
+  featurecounts: tools/subread-2.1.1-macOS-arm64/bin/featureCounts
+  # 2 つ目の Python 環境(RSeQC と、GTEx のスクリプトが使う numpy・pandas・bx-python)。
+  # Snakemake 用の .venv とは別。プロジェクト内にあり、パスは OS によらず同じ。
+  python_qc: .venv-qc/bin/python
+  # RSeQC 5.0.6 のスクリプト(.venv-qc に pip で導入したもの)。python_qc で明示的に起動する。
+  rseqc_infer_experiment: .venv-qc/bin/infer_experiment.py
+  rseqc_genebody_coverage: .venv-qc/bin/geneBody_coverage.py
+  # RNA-SeQC 2.4.2 の公式バイナリ(GitHub Releases)。Intel 向けで、Apple Silicon では Rosetta 2 で動く。
+  rnaseqc: tools/rnaseqc-2.4.2/rnaseqc

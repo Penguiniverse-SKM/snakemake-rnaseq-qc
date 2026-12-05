@@ -1,0 +1,7 @@
+sample	condition	replicate	fastq_1	fastq_2	run_accession	geo_accession
+WT_REP1	WT	1	validation/work/data/fastq/SRR6357070_1.fastq.gz	validation/work/data/fastq/SRR6357070_2.fastq.gz	SRR6357070	GSM2879618
+WT_REP2	WT	2	validation/work/data/fastq/SRR6357071_1.fastq.gz	validation/work/data/fastq/SRR6357071_2.fastq.gz	SRR6357071	GSM2879619
+WT_REP3	WT	3	validation/work/data/fastq/SRR6357072_1.fastq.gz	validation/work/data/fastq/SRR6357072_2.fastq.gz	SRR6357072	GSM2879620
+RAP1_IAA_2H_REP1	RAP1_IAA_2H	1	validation/work/data/fastq/SRR6357079_1.fastq.gz	validation/work/data/fastq/SRR6357079_2.fastq.gz	SRR6357079	GSM2879627
+RAP1_IAA_2H_REP2	RAP1_IAA_2H	2	validation/work/data/fastq/SRR6357080_1.fastq.gz	validation/work/data/fastq/SRR6357080_2.fastq.gz	SRR6357080	GSM2879628
+RAP1_IAA_2H_REP3	RAP1_IAA_2H	3	validation/work/data/fastq/SRR6357081_1.fastq.gz	validation/work/data/fastq/SRR6357081_2.fastq.gz	SRR6357081	GSM2879629

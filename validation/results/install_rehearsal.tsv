@@ -1,0 +1,31 @@
+check	expected	observed	result
+Homebrew packages (not installed in the rehearsal; versions already present)	fastqc 0.12.1, hisat2 2.2.1, samtools 1.24	fastqc 0.12.1, hisat2 2.2.1_1, samtools 1.24	not tested (versions match)
+README step 2: checksum of the uv archive	OK	OK	pass
+README step 2: Python installed into the folder named in the README	cpython-3.12.16-macos-aarch64-none	cpython-3.12.16-macos-aarch64-none	pass
+README step 3: packages in .venv after installing from requirements.lock.txt	52, identical to the lock file	52, 0 differences	pass
+README step 3: packages in .venv-qc after installing from requirements-qc.lock.txt	70, identical to the lock file	70, 0 differences	pass
+README step 3: pip check in both environments	no broken requirements	no broken requirements	pass
+README step 3: pyBigWig built from source	built	built	pass
+README step 4: checksum of the Subread archive	OK	OK	pass
+README step 4: featureCounts version	2.1.1	2.1.1	pass
+README step 5: checksum of the RNA-SeQC archive	OK	OK	pass
+README step 5: RNA-SeQC version	2.4.2	2.4.2	pass
+README section 5: test data files fetched and verified	14	14	pass
+README section 6: jobs planned by the dry run	67	67	pass
+README section 6: jobs per rule compared with validation/results/job_counts.tsv (V1)	identical for 21 rules	identical for 21 rules	pass
+README section 6: jobs completed	67	67	pass
+README section 7: count matrix against validation/expected.sha256	OK	OK	pass
+README section 7: unit tests	42 pass	42 pass	pass
+README section 7: MultiQC report checks	28 checks, none failed	26 OK, 2 information only	pass
+Second dry run	nothing to be done	nothing to be done	pass
+Rule graph compared with docs/dag/rulegraph.mmd	21 nodes, 45 edges, same edges	21 nodes, 45 edges, same edges	pass
+Per-sample gene counts compared with the earlier run	identical	identical in all 6 samples	pass
+Alignment records in the BAM files compared with the earlier run	identical	identical in all 6 samples	pass
+RNA-SeQC metrics, RSeQC results, annotation files compared with the earlier run	identical	identical	pass
+MultiQC general statistics table compared with the earlier run	identical	identical	pass
+Generated RNA-SeQC notes	English, same content as the reviewed text	English, byte-identical to the reviewed text	pass
+Text written by the workflow into the MultiQC report	English only	no Japanese text from the workflow	pass
+Absolute path of the machine in the MultiQC report	absent	absent	pass
+Figures drawn again from the repository files (docs/figures/make_figures.py)	same figures	PNG files byte-identical; PDF files differ only in the creation date	pass
+Existing environment before and after (Homebrew packages, home folder, shell configuration, existing Conda installation)	no change	no change	pass
+Files of the earlier project folder before and after	no change	385 files unchanged	pass
