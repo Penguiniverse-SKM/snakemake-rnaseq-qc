@@ -5,6 +5,7 @@ It is a record of facts, not legal advice. Before using the workflow in an organ
 
 - "Checked" means the named source was opened and read during development (December 2026).
 - "Metadata only" means the licence was read from package metadata, not from the licence text.
+- "Confirmed through ChatGPT" means the author confirmed what the source says by asking ChatGPT, an AI assistant that searched the web. The page was not opened and read directly as part of this record.
 - Versions, download sources and checksums are in [`tool_versions.tsv`](tool_versions.tsv).
 
 ## 1. Code included in this repository
@@ -52,10 +53,10 @@ The test data and the reference sequences are downloaded by the user and are not
 | Item | Terms | Where it was checked |
 |---|---|---|
 | nf-core/test-datasets (source of the files) | MIT, "Copyright (c) 2018 nf-core" | `LICENSE` at the pinned commit `9dd6d014f560e182047992834a8d267214fbccd1` |
-| Sequence data (GEO GSE110004 as given in the article, samples also under GSE107813, SRA SRP126328; Wu et al., *Mol Cell* 2018, doi:10.1016/j.molcel.2018.10.018, PMID 30576656) | NCBI "places no restrictions on the use or distribution of the data". Submitters may claim rights in data they submitted | [NCBI policies page](https://www.ncbi.nlm.nih.gov/home/about/policies/), read with the automated check. The [GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) says the same and adds that NCBI cannot give unrestricted permission for use of the data; it was read by the author, because the page could not be retrieved by the automated check |
-| Citing GEO data | GEO recommends citing the GEO database paper, the article that describes the data, and the accession number | [GEO page on citing and linking](https://www.ncbi.nlm.nih.gov/geo/info/linking.html), read by the author |
+| Sequence data (GEO GSE110004 as given in the article, samples also under GSE107813, SRA SRP126328; Wu et al., *Mol Cell* 2018, doi:10.1016/j.molcel.2018.10.018, PMID 30576656) | NCBI "places no restrictions on the use or distribution of the data". Submitters may claim rights in data they submitted | [NCBI policies page](https://www.ncbi.nlm.nih.gov/home/about/policies/), checked. The [GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) says the same and adds that NCBI cannot give unrestricted permission for use of the data; this was confirmed through ChatGPT, because the page could not be retrieved directly |
+| Citing GEO data | GEO recommends citing the GEO database paper, the article that describes the data, and the accession number | [GEO page on citing and linking](https://www.ncbi.nlm.nih.gov/geo/info/linking.html), confirmed through ChatGPT |
 | Reference FASTA and GTF (chromosome I of R64-1-1) | Described by nf-core as taken from the iGenomes R64-1-1 Ensembl files. The iGenomes pages state no licence or reuse terms. Ensembl states that it "imposes no restrictions on access to, or use of, the data provided", and that some data "may be subject to third-party constraints" | README of nf-core/test-datasets at the pinned commit. Illumina iGenomes page and the AWS-iGenomes README (no terms found in either). Ensembl legal disclaimer, release 116 |
-| Saccharomyces Genome Database (SGD), the origin of the R64-1-1 yeast reference genome | SGD data are released under CC BY 4.0, according to the data availability statement of Engel et al., *GENETICS* 2025;229(3):iyae185, doi:10.1093/genetics/iyae185 | The statement was read by the author. The automated check confirmed the article record (Crossref, Europe PMC) but could not retrieve its full text. **Whether these terms apply to every file as redistributed through iGenomes and nf-core was not established** |
+| Saccharomyces Genome Database (SGD), the origin of the R64-1-1 yeast reference genome | SGD data are released under CC BY 4.0, according to the data availability statement of Engel et al., *GENETICS* 2025;229(3):iyae185, doi:10.1093/genetics/iyae185 | The statement was confirmed through ChatGPT. The article record was checked directly (Crossref, Europe PMC), but its full text could not be retrieved. **Whether these terms apply to every file as redistributed through iGenomes and nf-core was not established** |
 
 ## 5. Not checked
 
